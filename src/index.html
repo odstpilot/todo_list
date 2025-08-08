@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="cont">
+
+        
+
+        <div class="side-bar" id="side-bar">
+            
+            <div class="tab-grid">
+            
+                <img src="img/triforce-removebg-preview.png" class="logo">
+                 <div class="tab">
+                    <button class="side-btn" id="localTodoList">
+                    <img class="icon" src="img/check-list.png" alt="">
+                    <p class="side-text">Home</p>
+                    </button>
+                </div>
+
+                 <div class="tab">
+                    <button class="side-btn" id="due-soon">
+                    <img class="icon" src="img/schedule.png" alt="">
+                    <p class="side-text">This week</p>
+                    </button>
+                </div>
+
+                <div class="tab">
+                    <button class="side-btn" id="file-btn">
+                    <img class="icon" src="img/plus.png" alt="">
+                    <p class="side-text">New List</p>
+                    </button>
+                </div>
+               
+                
+            </div>
+        </div>
+        
+       <div class="profile-head"  id="content-box">
+            <p>Productivity project by Jonathan Cummins</p>
+            
+       </div>
+
+        <div id="post-caption">
+                <h3 class="caption" id="list-name">Your Todos</h3>
+                <button class="big-btn" id="new-todo">New</button>
+        </div>
+
+
+
+      
+
+      <div class="card-section" id="card-section">
+            
+            
+      </div>
+
+   
+
+    </div>
+    <div id="popupOverlay" class="overlay">
+    <div id="todoPopup" class="popup">
+        <h2>New Item</h2>
+        <form id="todo-form" class="overlay-form">
+            <div>
+                <label for="title">Title:</label>
+                <input type="text" id="title" name="title" required minlength="1" maxlength="20">
+            </div>
+
+            <div>
+                <label for="description">description:</label>
+                <input type="description" name="description" id="description">
+            </div>
+
+             <div>
+                <label for="date">Due date:</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+             <button id="closePopupBtn" type="submit">Submit</button>
+        </form>
+    </div>
+
+     <div id="newFolderpopup" class="popup">
+        <h2>New Item</h2>
+        <form id="folder-form" class="overlay-form">
+            <div>
+                <label for="folder-title">Title:</label>
+                <input type="text" id="folder-title" name="folder-title" required minlength="1" maxlength="10">
+            </div> 
+             <button id="closeFilePopupBtn" type="submit">Submit</button>
+        </form>
+    </div>
+    </div>
+</body>
+</html>
