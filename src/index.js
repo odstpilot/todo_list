@@ -229,15 +229,16 @@ function addTodo(todo)
 function displayTodo(todo)
 {
     const content = template.content.cloneNode(true);
-    content.getElementById("content-box").id=todo.name;
+    const safeId = toIdSafeName(todo.name);
+    content.getElementById("content-box").id = safeId;
     content.getElementById("card-title").innerHTML=`<h3 id="card-title">${todo.name}</h3>`;
     content.getElementById("card-discription").innerHTML=`<p id="card-discription">${todo.discription}</p>`;
     content.getElementById("card-date").innerHTML=`<p id="card-date">${formatDate(todo.date)}</p>`;
-    const buttonid=`complete-${todo.name}`;
-    content.getElementById("complete").id=buttonid;
-    content.getElementById("delete").id=buttonid;
-    content.getElementById("edit").id=`${buttonid}edit`;   
-    
+    const buttonid = `complete-${safeId}`;
+    content.getElementById("complete").id = buttonid;
+    content.getElementById("delete").id = buttonid;
+    content.getElementById("edit").id = `${buttonid}edit`; 
+        
  
 
 
@@ -272,7 +273,7 @@ function removeItem(button)
    {
      todoList= JSON.parse(localStorage.getItem(findTodo(folder_id).folders))
      console.log(todoList.list)
-     const id = todoList.list.findIndex(todo => todo.name === folder_id);
+     const id = todoList.list.findIndex(todo => toIdSafeName(todo.name) === folder_id);
      console.log(id)
      console.log(todoList.list[0])
      todoList.list.splice(id, 1)
@@ -311,7 +312,7 @@ function editTodo(todo)
    }
     todoList=todoList.list
     
-    let todoItem=todoList.find(todo => todo.name === id);
+    let todoItem=todoList.find(todo => toIdSafeName(todo.name) === id);
 
 
     editId=id
@@ -410,4 +411,8 @@ function changeDisplayFolder(button)
 function formatDate(date)
 {
    return format(parseISO(date), `MM/dd/yyyy`);
+}
+
+function toIdSafeName(name) {
+    return name.trim().replace(/\s+/g, '-').replace(/[^a-zA-Z0-9\-_]/g, '');
 }
